@@ -2,6 +2,7 @@ import { defineConfig, type UserConfigExport } from "@tarojs/cli";
 import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
 import devConfig from "./dev";
 import prodConfig from "./prod";
+import { resolve } from "path";
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
 export default defineConfig<"webpack5">(async (merge, { command, mode }) => {
@@ -31,7 +32,7 @@ export default defineConfig<"webpack5">(async (merge, { command, mode }) => {
       },
     },
     cache: {
-      enable: false, // Webpack 持久化缓存配置，建议开启。默认配置请参考：https://docs.taro.zone/docs/config-detail#cache
+      enable: true, // Webpack 持久化缓存配置，建议开启。默认配置请参考：https://docs.taro.zone/docs/config-detail#cache
     },
     mini: {
       postcss: {
@@ -104,12 +105,20 @@ export default defineConfig<"webpack5">(async (merge, { command, mode }) => {
   if (isMockMode)
     baseConfig.plugins = [
       ...(baseConfig.plugins ?? []),
+      // [
+      //   "@tarojs/plugin-mock",
+      //   {
+      //     host: "localhost",
+      //     port: 3000,
+      //     // mocks: mockConfig,
+      //   },
+      // ],
       [
-        "@tarojs/plugin-mock",
+        resolve(__dirname, "../taro-plugins/mock-service/dist/index.js"),
         {
           host: "localhost",
           port: 3000,
-          // mocks: mockConfig,
+          mockDir: "mock",
         },
       ],
     ];

@@ -36,5 +36,7 @@ declare namespace NodeJS {
     TARO_APP_MODE: "dev" | "mock" | "prod";
     /** 当前构建的模式 */
     TARO_APP_BASE_URL: string;
+    /** 当前构建的 mock 服务端口 */
+    TARO_APP_MOCK_SERVICE_PORT: string;
   }
 }
